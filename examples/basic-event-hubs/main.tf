@@ -6,7 +6,7 @@ terraform {
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
-      version = ">= 3.80.0"
+      version = "~> 5.0"
     }
   }
 }
@@ -93,11 +93,11 @@ output "eventhubs_namespace_name" {
 
 output "eventhub_ids" {
   description = "Map of Event Hub names to IDs"
-  value       = module.event_hubs.eventhub_ids
+  value       = { for name, eh in module.event_hubs.eventhubs : name => eh.id }
 }
 
 output "primary_connection_string" {
   description = "Primary connection string for the namespace"
-  value       = module.event_hubs.primary_connection_string
+  value       = module.event_hubs.eventhubs_namespace_primary_connection_string
   sensitive   = true
 }

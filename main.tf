@@ -179,12 +179,11 @@ resource "azurerm_eventhub_namespace_authorization_rule" "this" {
 resource "azurerm_eventhub" "this" {
   for_each = local.eventhubs
 
-  name                = each.value.name
-  namespace_name      = azurerm_eventhub_namespace.this.name
-  resource_group_name = local.resource_group_name
-  partition_count     = each.value.partition_count
-  message_retention   = each.value.message_retention
-  status              = each.value.status
+  name              = each.value.name
+  namespace_id      = azurerm_eventhub_namespace.this.id
+  partition_count   = each.value.partition_count
+  message_retention = each.value.message_retention
+  status            = each.value.status
 
   dynamic "capture_description" {
     for_each = each.value.capture_description != null ? [each.value.capture_description] : []
@@ -282,20 +281,18 @@ resource "azurerm_private_dns_zone" "this" {
 resource "azurerm_private_dns_zone_virtual_network_link" "this" {
   count = var.enable_private_endpoint && var.create_private_dns_zone ? 1 : 0
 
-  name                  = "${local.eventhubs_name}-dns-link"
-  resource_group_name   = local.resource_group_name
-  private_dns_zone_name = azurerm_private_dns_zone.this[0].name
-  virtual_network_id    = var.private_dns_zone_virtual_network_id
-  registration_enabled  = false
-  tags                  = local.tags
+  name                 = "${local.eventhubs_name}-dns-link"
+  private_dns_zone_id  = azurerm_private_dns_zone.this[0].id
+  virtual_network_id   = var.private_dns_zone_virtual_network_id
+  registration_enabled = false
+  tags                 = local.tags
 }
 
 resource "azurerm_private_dns_a_record" "this" {
   count = var.enable_private_endpoint && var.create_private_dns_zone ? 1 : 0
 
   name                = local.eventhubs_name
-  zone_name           = azurerm_private_dns_zone.this[0].name
-  resource_group_name = local.resource_group_name
+  private_dns_zone_id = azurerm_private_dns_zone.this[0].id
   ttl                 = 300
   records             = [azurerm_private_endpoint.this["namespace"].private_service_connection[0].private_ip_address]
 
@@ -319,11 +316,13 @@ resource "azurerm_monitor_diagnostic_setting" "this" {
     }
   }
 
-  dynamic "metric" {
-    for_each = var.diagnostic_settings.metrics
+  # azurerm 5.0+: the deprecated "metric" block was removed in favour of
+  # "enabled_metric" (presence of the block means it's enabled, so only
+  # entries with enabled = true are kept to preserve the previous behaviour)
+  dynamic "enabled_metric" {
+    for_each = [for m in var.diagnostic_settings.metrics : m if try(m.enabled, true)]
     content {
-      category = metric.value.category
-      enabled  = metric.value.enabled
+      category = enabled_metric.value.category
     }
   }
 }

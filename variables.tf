@@ -94,12 +94,12 @@ variable "zone_redundant" {
 }
 
 variable "minimum_tls_version" {
-  description = "Minimum TLS version (1.0, 1.1, 1.2)"
+  description = "Minimum TLS version (azurerm 5.0+ only accepts 1.2)"
   type        = string
   default     = "1.2"
   validation {
-    condition     = contains(["1.0", "1.1", "1.2"], var.minimum_tls_version)
-    error_message = "Minimum TLS version must be 1.0, 1.1, or 1.2"
+    condition     = contains(["1.2"], var.minimum_tls_version)
+    error_message = "Minimum TLS version must be 1.2"
   }
 }
 

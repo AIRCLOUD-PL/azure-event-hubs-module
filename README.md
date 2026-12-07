@@ -27,7 +27,7 @@ Pin the module to a release tag:
 
 ```hcl
 module "event_hubs" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-event-hubs-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-event-hubs-module.git?ref=v2.0.0"
 
   # required inputs
   custom_name         = "..."
@@ -42,7 +42,7 @@ All inputs and outputs are listed in the generated reference below ([Inputs](#in
 
 ```hcl
 module "event_hubs" {
-  source = "git::https://github.com/AIRCLOUD-PL/azure-event-hubs-module.git?ref=v1.0.0"
+  source = "git::https://github.com/AIRCLOUD-PL/azure-event-hubs-module.git?ref=v2.0.0"
 
   resource_group_name = "rg-messaging-prod"
   location           = "East US 2"
@@ -113,15 +113,15 @@ This module is licensed under the MIT License. See [LICENSE](LICENSE) for detail
 ## Requirements
 
 | Name | Version |
-|------|---------|
+| ---- | ------- |
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 4.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 5.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | 4.81.0 |
+| ---- | ------- |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 5.0 |
 
 ## Modules
 
@@ -130,7 +130,7 @@ No modules.
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [azurerm_eventhub.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/eventhub) | resource |
 | [azurerm_eventhub_authorization_rule.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/eventhub_authorization_rule) | resource |
 | [azurerm_eventhub_consumer_group.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/eventhub_consumer_group) | resource |
@@ -156,7 +156,7 @@ No modules.
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
+| ---- | ----------- | ---- | ------- | :------: |
 | <a name="input_auto_inflate_enabled"></a> [auto\_inflate\_enabled](#input\_auto\_inflate\_enabled) | Enable auto-inflate for the namespace | `bool` | `false` | no |
 | <a name="input_capacity"></a> [capacity](#input\_capacity) | Capacity for the Event Hubs namespace (1-20 for Premium) | `number` | `1` | no |
 | <a name="input_create_private_dns_zone"></a> [create\_private\_dns\_zone](#input\_create\_private\_dns\_zone) | Create private DNS zone for private endpoint | `bool` | `false` | no |
@@ -182,7 +182,7 @@ No modules.
 | <a name="input_lock_level"></a> [lock\_level](#input\_lock\_level) | Level of resource lock (CanNotDelete or ReadOnly) | `string` | `"CanNotDelete"` | no |
 | <a name="input_log_analytics_workspace_id"></a> [log\_analytics\_workspace\_id](#input\_log\_analytics\_workspace\_id) | Log Analytics workspace ID for diagnostic settings | `string` | `null` | no |
 | <a name="input_maximum_throughput_units"></a> [maximum\_throughput\_units](#input\_maximum\_throughput\_units) | Maximum throughput units when auto-inflate is enabled (0-20) | `number` | `0` | no |
-| <a name="input_minimum_tls_version"></a> [minimum\_tls\_version](#input\_minimum\_tls\_version) | Minimum TLS version (1.0, 1.1, 1.2) | `string` | `"1.2"` | no |
+| <a name="input_minimum_tls_version"></a> [minimum\_tls\_version](#input\_minimum\_tls\_version) | Minimum TLS version (azurerm 5.0+ only accepts 1.2) | `string` | `"1.2"` | no |
 | <a name="input_namespace_authorization_rules"></a> [namespace\_authorization\_rules](#input\_namespace\_authorization\_rules) | List of authorization rules for the Event Hubs namespace | <pre>list(object({<br/>    name   = string<br/>    listen = optional(bool, true)<br/>    send   = optional(bool, true)<br/>    manage = optional(bool, false)<br/>  }))</pre> | `[]` | no |
 | <a name="input_network_default_action"></a> [network\_default\_action](#input\_network\_default\_action) | Default action for network rules (Allow, Deny) | `string` | `"Deny"` | no |
 | <a name="input_policy_initiative_id"></a> [policy\_initiative\_id](#input\_policy\_initiative\_id) | ID of the policy initiative to assign | `string` | `"/providers/Microsoft.Authorization/policyDefinitions/1f3afdf9-d0c9-4c3d-847f-89da613e70a8"` | no |
@@ -200,7 +200,7 @@ No modules.
 ## Outputs
 
 | Name | Description |
-|------|-------------|
+| ---- | ----------- |
 | <a name="output_consumer_groups"></a> [consumer\_groups](#output\_consumer\_groups) | Map of consumer groups with their properties |
 | <a name="output_eventhub_authorization_rules"></a> [eventhub\_authorization\_rules](#output\_eventhub\_authorization\_rules) | Map of Event Hub authorization rules with their properties |
 | <a name="output_eventhubs"></a> [eventhubs](#output\_eventhubs) | Map of Event Hubs with their properties |
